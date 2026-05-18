@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ética y Responsabilidad del Contador Público</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+.site-header{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:1.25rem 1.5rem 0}
+.site-title{font-size:19px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.2rem;display:flex;align-items:center;gap:8px}
+.site-sub{font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem}
+.nav-top{display:flex;gap:3px;flex-wrap:wrap;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ntab{padding:7px 14px;font-size:12px;font-weight:400;color:var(--color-text-secondary);cursor:pointer;border:0.5px solid var(--color-border-tertiary);border-bottom:none;border-radius:7px 7px 0 0;background:var(--color-background-secondary);white-space:nowrap;transition:all .12s}
+.ntab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border-bottom:1.5px solid var(--color-background-primary);position:relative;top:1px;z-index:2}
+.ntab:hover:not(.active){background:var(--color-background-primary);color:var(--color-text-primary)}
+.wrap{padding:1.5rem;max-width:900px;margin:0 auto}
+.tc{display:none}.tc.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.1rem}
+.ctitle{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.6rem;display:flex;align-items:center;gap:7px}
+.ctitle i{font-size:15px;color:var(--color-text-secondary)}
+.cbody{font-size:13.5px;line-height:1.75;color:var(--color-text-secondary)}
+.cbody p{margin-bottom:0.75rem}
+.cbody p:last-child{margin-bottom:0}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500;margin-bottom:0.65rem;background:#E6F1FB;color:#0C447C}
+.badge.g{background:#EAF3DE;color:#3B6D11}
+.badge.a{background:#FAEEDA;color:#633806}
+.badge.r{background:#FAECE7;color:#712B13}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:0.6rem}
+.tbl th{background:var(--color-background-secondary);padding:7px 10px;text-align:left;font-weight:500;font-size:11.5px;color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.tbl td{padding:8px 10px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top;line-height:1.55}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.est-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.etab{padding:5px 12px;font-size:12px;cursor:pointer;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .12s;font-weight:400}
+.etab.active{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC;font-weight:500}
+.est-panel{display:none}.est-panel.active{display:block}
+.mm-wrap{background:var(--color-background-secondary);border-radius:8px;padding:1rem;margin-top:0.6rem}
+.mm-center{background:#EEEDFE;color:#3C3489;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;text-align:center;display:inline-block;margin:0 auto}
+.mm-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.mm-b{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-left:2.5px solid #534AB7;border-radius:7px;padding:7px 12px;font-size:12px;color:var(--color-text-primary);max-width:170px}
+.mm-s{font-size:11px;color:var(--color-text-secondary);margin-top:3px;line-height:1.4}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.tree-row{display:flex;gap:8px;justify-content:center;margin:5px 0;flex-wrap:wrap}
+.tbox{border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;text-align:center;max-width:200px;line-height:1.4}
+.t-central{background:#FAECE7;color:#712B13;font-size:13px;max-width:300px;padding:10px 18px}
+.t-cause{background:#FAEEDA;color:#633806}
+.t-effect{background:#FCEBEB;color:#791F1F}
+.t-conn{width:0.5px;height:14px;background:var(--color-border-tertiary);margin:0 auto}
+.hl{background:var(--color-background-secondary);border-left:2.5px solid #1D9E75;border-radius:0 7px 7px 0;padding:9px 13px;margin:0.6rem 0;font-size:13px;color:var(--color-text-primary);line-height:1.65}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.4rem}
+.pill{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.pill.pos{background:#EAF3DE;color:#3B6D11}
+.pill.neg{background:#FCEBEB;color:#A32D2D}
+.rec-item{display:flex;gap:10px;margin-bottom:0.7rem;align-items:flex-start}
+.rec-num{min-width:24px;height:24px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.rec-text{font-size:13px;color:var(--color-text-primary);line-height:1.6}
+.rec-text strong{font-weight:500;color:var(--color-text-primary)}
+.role-badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;font-weight:500;margin-right:5px;vertical-align:middle}
+.rb-rf{background:#E1F5EE;color:#085041}
+.rb-af{background:#FAEEDA;color:#633806}
+.rb-au{background:#E6F1FB;color:#0C447C}
+.info-box{background:#E6F1FB;border-radius:8px;padding:9px 13px;font-size:12px;color:#0C447C;margin-bottom:0.65rem;display:flex;gap:8px;align-items:flex-start}
+.sep{height:0.5px;background:var(--color-border-tertiary);margin:1rem 0}
+
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f5f5;
+  --color-border-tertiary: #e0e0e0;
+  --color-text-primary: #212529;
+  --color-text-secondary: #666666;
+  --border-radius-lg: 8px;
+}
+  </style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="site-title"><i class="ti ti-balance" aria-hidden="true"></i>Ética y Responsabilidad del Contador Público</div>
+  <div class="site-sub">Grupo 106019_207 · UNAD · Tutor: Luis Carlos Lemus · Contaduría Pública</div>
+  <div class="nav-top" id="navTop">
+    <div class="ntab active" onclick="showMain('intro')">Inicio</div>
+    <div class="ntab" onclick="showMain('natalia')">Natalia Clopatoski</div>
+    <div class="ntab" onclick="showMain('lizeth')">Lizeth Martínez</div>
+    <div class="ntab" onclick="showMain('fanny')">Fanny Acuña</div>
+    <div class="ntab" onclick="showMain('jeyson')">Jeyson Barón</div>
+    <div class="ntab" onclick="showMain('caso')">Análisis Odebrecht</div>
+    <div class="ntab" onclick="showMain('recomendaciones')">Recomendaciones</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ===== INICIO ===== -->
+<div class="tc active" id="tab-intro">
+  <div class="card">
+    <div class="badge">Escrito introductorio — Ética y Responsabilidad</div>
+    <div class="ctitle"><i class="ti ti-file-description" aria-hidden="true"></i>La importancia de la ética en la responsabilidad del Contador Público</div>
+    <div class="cbody">
+      <p>La formación del contador público no solo requiere conocimientos técnicos en contabilidad, finanzas y normatividad vigente, sino también una sólida base ética que oriente su comportamiento tanto en el ámbito académico como en el profesional. Conceptos como ética, moral, ética académica, ética profesional y competencias profesionales se relacionan directamente con la manera en que el futuro profesional asume sus responsabilidades frente a la sociedad.</p>
+      <p>La ética profesional constituye el pilar fundamental sobre el cual se construye la actividad del Contador Público. En un entorno donde la información financiera determina decisiones trascendentales para empresas, inversionistas, Estado y sociedad en general, la integridad moral del profesional contable no es opcional: es una obligación irrenunciable.</p>
+      <p>El Código de Ética de la IFAC, adoptado en Colombia a través del Consejo Técnico de la Contaduría Pública, establece cinco principios fundamentales: integridad, objetividad, competencia profesional y debido cuidado, confidencialidad, y comportamiento profesional. La Ley 43 de 1990 refuerza esta responsabilidad al establecer que el contador tiene fe pública, es decir, sus actos tienen validez legal. Esta condición implica una responsabilidad ética aún mayor: falsear información, omitir datos relevantes o actuar con negligencia puede constituir un delito que afecta a terceros inocentes.</p>
+      <p>Casos como el escándalo Odebrecht demuestran cuán devastadores son los efectos cuando los profesionales financieros abandonan los principios éticos. La corrupción, el lavado de activos y la manipulación contable son posibles, en parte, porque algunos contadores anteponen intereses personales o de sus clientes por encima de su deber con la sociedad.</p>
+      <p>Comprender las diferencias y la relación entre los conceptos de ética, moral y competencia profesional permite fortalecer la integridad, la transparencia y la responsabilidad en el ejercicio contable. La combinación de principios éticos y competencias profesionales es esencial para el correcto ejercicio de la contaduría pública y para la protección del interés público. En conclusión, la ética no es un complemento accesorio del ejercicio contable: es su esencia misma.</p>
+    </div>
+  </div>
+  <div class="info-box"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Navega por las pestañas superiores: cada estudiante tiene su pestaña individual con las fases 1 a 4, y las pestañas colaborativas reúnen el análisis del caso Odebrecht y las recomendaciones del grupo.</span></div>
+</div>
+
+<!-- ===== NATALIA ===== -->
+<div class="tc" id="tab-natalia">
+  <div class="card">
+    <div class="badge">Fase 1 — Cuadro comparativo</div>
+    <div class="ctitle"><i class="ti ti-table" aria-hidden="true"></i>Reconocimiento sobre la ética</div>
+    <div class="cbody"><p>La formación del contador público no solo requiere conocimientos técnicos, sino también una sólida base ética que oriente su comportamiento. El siguiente cuadro analiza conceptos clave que definen el perfil ético-profesional del contador.</p></div>
+    <table class="tbl">
+      <thead><tr><th>Aspecto</th><th>Ética</th><th>Moral</th><th>Ética académica</th><th>Ética profesional</th><th>Competencias profesionales</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Definición</strong></td><td>Reflexión sobre cómo deben ser nuestras acciones fundamentadas en el respeto, la justicia y la responsabilidad.</td><td>Conjunto de creencias, normas y costumbres que una comunidad considera adecuadas para convivir.</td><td>Conjunto de valores que orientan el comportamiento del estudiante en el ámbito educativo.</td><td>Reglas y principios que orientan el actuar del contador en el ejercicio de su labor.</td><td>Capacidades integrales que permiten al contador desempeñar su trabajo con idoneidad y responsabilidad.</td></tr>
+        <tr><td><strong>Objetivo</strong></td><td>Buscar que las decisiones personales se tomen de manera consciente y orientadas al bienestar colectivo.</td><td>Establecer límites sobre lo correcto o incorrecto dentro de una sociedad.</td><td>Formar profesionales íntegros que combinen conocimientos técnicos con comportamiento responsable.</td><td>Proteger la confianza pública asegurando que el profesional actúe con transparencia y rectitud.</td><td>Garantizar que el profesional tenga preparación técnica y valores sólidos para cumplir adecuadamente sus funciones.</td></tr>
+        <tr><td><strong>Diferencias</strong></td><td>Analiza y fundamenta las normas morales, cuestionando por qué algo debe considerarse correcto o incorrecto.</td><td>Depende del contexto cultural y puede cambiar según la época o el lugar.</td><td>Se enfoca únicamente en la conducta durante el proceso formativo y académico.</td><td>Se aplica cuando el profesional ya ejerce su carrera y debe cumplir un código establecido.</td><td>No solo abarca valores, sino también habilidades técnicas, análisis y comunicación efectiva.</td></tr>
+        <tr><td><strong>Relación con el contador público</strong></td><td>Permite que el contador actúe con criterio y responsabilidad al manejar información financiera.</td><td>Puede influir en cómo el contador enfrenta situaciones con prácticas indebidas.</td><td>Durante su formación, el futuro contador debe actuar con honestidad para fortalecer su ética profesional.</td><td>Exige que el contador mantenga confidencialidad, objetividad e integridad en su trabajo.</td><td>Permiten que el contador cumpla con normas contables y legales de manera eficiente y ética.</td></tr>
+        <tr><td><strong>Ejemplo</strong></td><td>Rechazar la alteración de cifras en un informe financiero, aunque exista presión para hacerlo.</td><td>Decidir no participar en prácticas irregulares dentro de una empresa, aunque otros las consideren normales.</td><td>Realizar trabajos originales y citar correctamente las fuentes utilizadas.</td><td>Elaborar informes financieros sin modificar datos y sin divulgar información privada.</td><td>Aplicar correctamente las normas contables y utilizar herramientas tecnológicas para presentar información clara.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="badge">Fase 2 — Mapa mental (Ley 43 de 1990)</div>
+    <div class="ctitle"><i class="ti ti-topology-star" aria-hidden="true"></i>Principios éticos del Contador Público</div>
+    <div class="mm-wrap" style="text-align:center">
+      <div class="mm-center">Ley 43 de 1990<br><span style="font-size:11px;font-weight:400;color:#534AB7">Principios éticos del C.P.</span></div>
+      <div class="mm-row">
+        <div class="mm-b">Integridad<div class="mm-s">Actuar con honestidad y veracidad en todas sus actuaciones profesionales.</div></div>
+        <div class="mm-b">Objetividad<div class="mm-s">Libre de sesgos e influencias indebidas al emitir juicios profesionales.</div></div>
+        <div class="mm-b">Independencia<div class="mm-s">Mental y en apariencia frente a sus clientes y grupos de interés.</div></div>
+        <div class="mm-b">Responsabilidad<div class="mm-s">Asumir las consecuencias de su ejercicio profesional ante la sociedad.</div></div>
+        <div class="mm-b">Confidencialidad<div class="mm-s">Reserva y discreción sobre la información conocida en el ejercicio de su labor.</div></div>
+        <div class="mm-b">Fe pública<div class="mm-s">Sus certificaciones y dictámenes tienen validez y veracidad legal.</div></div>
+        <div class="mm-b">Competencia profesional<div class="mm-s">Actualización permanente en normas NIIF, NIA y tributarias.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge g" style="margin-top:0.9rem">Cuadro comparativo — Ley 43 de 1990 vs. Código IFAC</div>
+    <table class="tbl">
+      <thead><tr><th>Aspecto</th><th>Ley 43 de 1990 (Colombia)</th><th>Código de Ética IFAC</th></tr></thead>
+      <tbody>
+        <tr><td>Ámbito de aplicación</td><td>Regula el ejercicio de la contaduría pública en Colombia</td><td>Aplica a contadores profesionales a nivel internacional</td></tr>
+        <tr><td>Objetivo</td><td>Establecer normas éticas y disciplinarias para los contadores en Colombia</td><td>Promover estándares éticos globales en la profesión contable</td></tr>
+        <tr><td>Principios</td><td>Integridad, objetividad, independencia, responsabilidad, confidencialidad, fe pública</td><td>Integridad, objetividad, competencia profesional, confidencialidad, comportamiento profesional</td></tr>
+        <tr><td>Finalidad</td><td>Garantizar confianza en la información financiera y proteger el interés público colombiano</td><td>Mantener la confianza pública en la profesión contable a nivel mundial</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="badge">Fases 3 y 4 — Ensayo, historieta y opinión</div>
+    <div class="ctitle"><i class="ti ti-writing" aria-hidden="true"></i>Ensayo individual</div>
+    <div class="cbody">
+      <p>El contador público enfrenta a diario situaciones donde la presión de clientes, superiores o el afán de lucro puede nublar el juicio profesional. El verdadero reto no está en conocer las normas —aunque es indispensable— sino en tener la fortaleza moral de aplicarlas aun cuando ello genere conflictos.</p>
+      <p>El caso Odebrecht ilustra cómo la ausencia de ética profesional en la contaduría puede ser el engranaje que hace posible la corrupción a gran escala. Los profesionales contables involucrados, consciente o por omisión, permitieron el funcionamiento de una contabilidad paralela que sostuvo durante años el mayor esquema de sobornos de América Latina.</p>
+      <p>La ética no es un obstáculo para la rentabilidad; es, en realidad, un activo intangible de largo plazo. Las organizaciones con contadores íntegros generan mayor confianza, atraen inversión y evitan sanciones legales. La combinación de principios éticos y competencias profesionales es esencial para el correcto ejercicio de la contaduría pública y para la protección del interés público.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIZETH ===== -->
+<div class="tc" id="tab-lizeth">
+  <div class="card">
+    <div class="badge">Fase 1 — Cuadro comparativo</div>
+    <div class="ctitle"><i class="ti ti-table" aria-hidden="true"></i>Reconocimiento sobre la ética</div>
+    <div class="cbody"><p>El siguiente cuadro analiza los conceptos fundamentales de ética, moral y competencias profesionales aplicados al ejercicio del Contador Público, destacando sus diferencias, objetivos y relación con la profesión.</p></div>
+    <table class="tbl">
+      <thead><tr><th>Aspecto</th><th>Ética</th><th>Moral</th><th>Ética académica</th><th>Ética profesional</th><th>Competencias profesionales</th></tr></thead>
+      <tbody>
+        <tr><td>Definición</td><td>Reflexión filosófica sobre los principios que deben guiar el comportamiento humano hacia el bienestar común.</td><td>Conjunto de valores y normas sociales aceptadas por una comunidad para regular la convivencia.</td><td>Valores que guían el comportamiento del estudiante en el proceso de formación académica.</td><td>Normas y principios que regulan la conducta del contador en el ejercicio de su carrera.</td><td>Habilidades, conocimientos y actitudes que permiten al profesional desempeñarse con idoneidad.</td></tr>
+        <tr><td>Objetivo</td><td>Reflexionar sobre lo correcto en las acciones humanas orientadas al bien colectivo.</td><td>Regular la conducta social estableciendo normas de lo aceptable e inaceptable.</td><td>Formar profesionales íntegros que combinen técnica con comportamiento responsable.</td><td>Proteger la confianza pública asegurando transparencia, rectitud y responsabilidad profesional.</td><td>Garantizar que el profesional tenga preparación técnica y valores sólidos para cumplir sus funciones.</td></tr>
+        <tr><td>Relación con el C.P.</td><td>Fundamenta el actuar responsable del contador ante la sociedad.</td><td>Influye en cómo el contador responde a presiones para cometer prácticas indebidas.</td><td>Durante su formación, el futuro contador fortalece hábitos de honestidad que definen su perfil profesional.</td><td>Exige confidencialidad, objetividad e integridad en todas sus actuaciones.</td><td>Permiten que el contador aplique normas contables y legales de manera eficiente y ética.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="badge">Fase 2 — Mapa mental y cuadro comparativo</div>
+    <div class="ctitle"><i class="ti ti-topology-star" aria-hidden="true"></i>Principios de la Ley 43 de 1990</div>
+    <div class="mm-wrap" style="text-align:center">
+      <div class="mm-center">Ley 43 de 1990 — Colombia</div>
+      <div class="mm-row">
+        <div class="mm-b">Integridad<div class="mm-s">Honestidad en todas las actuaciones profesionales.</div></div>
+        <div class="mm-b">Objetividad<div class="mm-s">Imparcialidad y ausencia de sesgos en los juicios.</div></div>
+        <div class="mm-b">Competencia profesional<div class="mm-s">Actualización permanente en normas vigentes.</div></div>
+        <div class="mm-b">Confidencialidad<div class="mm-s">Reserva sobre la información del cliente.</div></div>
+        <div class="mm-b">Independencia<div class="mm-s">Libre de presiones e intereses personales.</div></div>
+        <div class="mm-b">Fe pública<div class="mm-s">Sus actos tienen validez y veracidad legal.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="badge">Fases 3 y 4 — Ensayo e historieta</div>
+    <div class="ctitle"><i class="ti ti-writing" aria-hidden="true"></i>Ensayo: el rol ético del Contador Público ante la corrupción</div>
+    <div class="cbody">
+      <p>El caso Odebrecht evidenció que la corrupción corporativa es posible cuando los profesionales contables abdican de su responsabilidad ética. La existencia de una contabilidad paralela, el uso de empresas offshore y la manipulación de estados financieros no hubieran sido posibles sin la participación activa o la omisión negligente de contadores y auditores.</p>
+      <p>La ética del Contador Público no se agota en el cumplimiento formal de las normas. Implica una postura activa de resistencia frente a presiones indebidas, denuncia de irregularidades y compromiso genuino con la transparencia. El profesional que actúa solo cuando la ley le exige hacerlo, pero guarda silencio cuando la ley no lo obliga, falla en su misión social más profunda.</p>
+      <p>En este sentido, la formación ética en la academia debe construir contadores no solo competentes técnicamente, sino moralmente comprometidos con el bien común. La ética es la condición de posibilidad de la confianza, y la confianza es el fundamento de toda actividad económica.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FANNY ===== -->
+<div class="tc" id="tab-fanny">
+  <div class="card">
+    <div class="badge">Fase 1 — Cuadro comparativo</div>
+    <div class="ctitle"><i class="ti ti-table" aria-hidden="true"></i>Reconocimiento sobre la ética</div>
+    <table class="tbl">
+      <thead><tr><th>Aspecto</th><th>Ley 43 de 1990</th><th>Código de Ética IFAC</th></tr></thead>
+      <tbody>
+        <tr><td>Ámbito de aplicación</td><td>Regula el ejercicio de la profesión de contador público en Colombia y establece las normas que deben cumplir los profesionales en el país.</td><td>Se aplica a contadores profesionales en todo el mundo que siguen los estándares éticos establecidos por la IFAC.</td></tr>
+        <tr><td>Objetivo</td><td>Garantizar que el contador público ejerza su profesión con responsabilidad, transparencia y ética, protegiendo el interés público.</td><td>Establecer principios éticos internacionales que orienten el comportamiento profesional de los contadores.</td></tr>
+        <tr><td>Principios</td><td>Ética profesional, responsabilidad, independencia, confidencialidad, competencia profesional y fe pública.</td><td>Integridad, objetividad, competencia profesional, confidencialidad y comportamiento profesional.</td></tr>
+        <tr><td>Finalidad</td><td>Fortalecer la confianza en la profesión contable y asegurar que los contadores actúen conforme a la ley y los principios éticos.</td><td>Promover la confianza global en la profesión contable mediante normas éticas reconocidas internacionalmente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="badge">Fases 2, 3 y 4 — Mapa mental, ensayo e historieta</div>
+    <div class="ctitle"><i class="ti ti-topology-star" aria-hidden="true"></i>Mapa mental — Principios éticos del C.P.</div>
+    <div class="mm-wrap" style="text-align:center">
+      <div class="mm-center">Ética del Contador Público</div>
+      <div class="mm-row">
+        <div class="mm-b">Fe pública<div class="mm-s">Sus dictámenes y certificaciones tienen veracidad y validez legal ante terceros.</div></div>
+        <div class="mm-b">Responsabilidad<div class="mm-s">Asumir consecuencias de sus actuaciones frente a clientes, empresa y sociedad.</div></div>
+        <div class="mm-b">Confidencialidad<div class="mm-s">Reserva de la información conocida en el ejercicio profesional.</div></div>
+        <div class="mm-b">Independencia<div class="mm-s">Mental y en apariencia; libre de conflictos de interés.</div></div>
+        <div class="mm-b">Integridad<div class="mm-s">Coherencia entre valores y acciones en todo momento.</div></div>
+        <div class="mm-b">Competencia<div class="mm-s">Dominio de NIIF, NIA y normatividad tributaria vigente.</div></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="ctitle"><i class="ti ti-writing" aria-hidden="true"></i>Ensayo individual</div>
+    <div class="cbody">
+      <p>El contador público ocupa un lugar privilegiado en el ecosistema empresarial: tiene acceso a la información más sensible de las organizaciones y sus actos tienen consecuencias jurídicas, económicas y sociales. Esta posición le otorga un poder que exige, proporcionalmente, una responsabilidad ética de primer orden.</p>
+      <p>El caso Odebrecht demostró que cuando un sistema organizacional normaliza la corrupción, los profesionales contables se convierten en piezas clave de su perpetuación o su denuncia. El contador que opta por el silencio cómplice se convierte, inevitablemente, en parte del problema. El que denuncia, en cambio, ejerce la función social más noble de su profesión: ser guardián de la verdad financiera.</p>
+      <p>La academia, la Junta Central de Contadores y las organizaciones deben trabajar juntas para construir una cultura profesional donde la ética no sea vista como una carga sino como un distintivo de excelencia.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JEYSON ===== -->
+<div class="tc" id="tab-jeyson">
+  <div class="card">
+    <div class="badge">Fase 1 — Cuadro comparativo</div>
+    <div class="ctitle"><i class="ti ti-table" aria-hidden="true"></i>Ley 43 de 1990 vs. Código IFAC</div>
+    <table class="tbl">
+      <thead><tr><th>Aspecto</th><th>Ley 43 de 1990 (Colombia)</th><th>Código de Ética IFAC</th></tr></thead>
+      <tbody>
+        <tr><td>Ámbito de aplicación</td><td>Aplica a todos los Contadores Públicos en Colombia; regula el ejercicio dentro del territorio nacional.</td><td>Aplica a los contadores profesionales a nivel internacional que pertenezcan a organismos miembros de la IFAC.</td></tr>
+        <tr><td>Objetivo</td><td>Reglamentar la profesión de Contador Público y establecer normas éticas y disciplinarias.</td><td>Establecer normas éticas internacionales para fortalecer la confianza en la profesión contable.</td></tr>
+        <tr><td>Principios</td><td>Integridad, objetividad, independencia, responsabilidad, confidencialidad, competencia profesional.</td><td>Integridad, objetividad, competencia profesional y debido cuidado, confidencialidad, comportamiento profesional.</td></tr>
+        <tr><td>Finalidad</td><td>Garantizar que el contador actúe con ética, responsabilidad y fe pública en Colombia.</td><td>Promover una conducta ética uniforme a nivel mundial y proteger el interés público.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="badge">Fases 2, 3 y 4 — Mapa mental, ensayo</div>
+    <div class="ctitle"><i class="ti ti-topology-star" aria-hidden="true"></i>Mapa mental — Ley 43 de 1990</div>
+    <div class="mm-wrap" style="text-align:center">
+      <div class="mm-center">Ley 43 de 1990 — Principios éticos</div>
+      <div class="mm-row">
+        <div class="mm-b">Integridad<div class="mm-s">Base de toda actuación honesta del contador.</div></div>
+        <div class="mm-b">Objetividad<div class="mm-s">Imparcialidad al emitir conceptos y dictámenes.</div></div>
+        <div class="mm-b">Independencia<div class="mm-s">Real y aparente; sin conflictos de interés.</div></div>
+        <div class="mm-b">Confidencialidad<div class="mm-s">Información del cliente, protegida siempre.</div></div>
+        <div class="mm-b">Fe pública<div class="mm-s">Validez legal de sus actos profesionales.</div></div>
+        <div class="mm-b">Responsabilidad<div class="mm-s">Frente a la sociedad, empresa y Estado.</div></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="ctitle"><i class="ti ti-writing" aria-hidden="true"></i>Ensayo individual</div>
+    <div class="cbody">
+      <p>La ética profesional del Contador Público no puede entenderse como un conjunto de reglas externas que se cumplen por obligación. Debe ser una convicción interna, una forma de ser que impregna cada decisión, cada cifra, cada firma.</p>
+      <p>El análisis del caso Odebrecht desde la perspectiva contable revela que la corrupción no habría sido posible sin la complicidad o la omisión de profesionales financieros. El Departamento de Operaciones Estructuradas (DSO) manejaba registros paralelos que nunca eran consolidados en los estados financieros oficiales. Este tipo de fraude exige la participación —consciente o negligente— de quienes tienen acceso a la información contable.</p>
+      <p>El contador del siglo XXI enfrenta presiones sin precedentes: organizaciones con estructuras complejas, herramientas tecnológicas sofisticadas para ocultar fraudes y entornos empresariales con culturas que a veces normalizan la irregularidad. Frente a este escenario, la ética profesional es la única brújula confiable.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CASO ODEBRECHT ===== -->
+<div class="tc" id="tab-caso">
+  <div class="card">
+    <div class="badge">Fase 2 — Resumen del caso</div>
+    <div class="ctitle"><i class="ti ti-building-skyscraper" aria-hidden="true"></i>Caso Odebrecht — Contexto y análisis colaborativo</div>
+    <div class="cbody">
+      <p>Odebrecht S.A., gigante brasileño de la construcción fundado en 1944, operó durante décadas un esquema sistemático de sobornos y lavado de activos que involucró a más de 12 países de América Latina, África y Europa. Detrás del crecimiento se ocultó una maquinaria de corrupción institucionalizada que operaba desde la cúpula de la organización, con la complicidad de funcionarios públicos, intermediarios y profesionales financieros en múltiples jurisdicciones.</p>
+      <p>La estructura de corrupción se articulaba a través de un Departamento de Operaciones Estructuradas (DSO) que funcionaba como una verdadera división de sobornos, con personal especializado, contabilidad paralela y sistemas encriptados de comunicación. Este andamiaje operó con total impunidad hasta que la Operación Lava Jato en Brasil destapó la trama en 2014.</p>
+    </div>
+    <table class="tbl" style="margin-top:0.6rem">
+      <thead><tr><th>Año</th><th>Evento clave</th><th>Impacto</th></tr></thead>
+      <tbody>
+        <tr><td>1944</td><td>Fundación de Odebrecht por Norberto Odebrecht</td><td>Inicio del crecimiento empresarial</td></tr>
+        <tr><td>1990s</td><td>Expansión internacional y desarrollo del DSO</td><td>Institucionalización de los sobornos</td></tr>
+        <tr><td>2014</td><td>Operación Lava Jato en Brasil</td><td>Inicio de investigaciones judiciales</td></tr>
+        <tr><td>2016</td><td>Acuerdo con el DOJ de EE.UU.</td><td>Multa de USD 2.6 billones</td></tr>
+        <tr><td>2017</td><td>Delaciones premiadas masivas</td><td>Implicación de presidentes y ministros</td></tr>
+        <tr><td>2019</td><td>Quiebra y reestructuración</td><td>Colapso del gigante constructor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="badge">Fase 3 — Árbol de problema</div>
+    <div class="ctitle"><i class="ti ti-git-branch" aria-hidden="true"></i>Árbol de causas y efectos — Enfoque contable y financiero</div>
+    <div class="tree">
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500">EFECTOS</div>
+      <div class="tree-row">
+        <div class="tbox t-effect">Pérdidas millonarias a Estados<br><span style="font-size:10px;font-weight:400">Desvío en contratos sobrevaluados</span></div>
+        <div class="tbox t-effect">Crisis de gobernanza<br><span style="font-size:10px;font-weight:400">Caída de presidentes y ministros</span></div>
+        <div class="tbox t-effect">Quiebra corporativa<br><span style="font-size:10px;font-weight:400">Mayor quiebra de Brasil</span></div>
+      </div>
+      <div class="tree-row" style="margin-top:2px">
+        <div class="tbox t-effect">Daño a inversionistas<br><span style="font-size:10px;font-weight:400">Pérdida masiva de valor bursátil</span></div>
+        <div class="tbox t-effect">Crisis de la profesión contable<br><span style="font-size:10px;font-weight:400">Auditores cuestionados</span></div>
+      </div>
+      <div class="t-conn"></div>
+      <div class="tbox t-central">Corrupción corporativa sistémica mediante contabilidad paralela (caja 2), fondos ocultos, contratos inflados y sobornos en más de 12 países, sostenida por más de una década sin detección.</div>
+      <div class="t-conn"></div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500">CAUSAS</div>
+      <div class="tree-row">
+        <div class="tbox t-cause">Contabilidad paralela<br><span style="font-size:10px;font-weight:400">Registro de sobornos fuera de libros</span></div>
+        <div class="tbox t-cause">Facturación ficticia<br><span style="font-size:10px;font-weight:400">Sobrevaluación de contratos</span></div>
+        <div class="tbox t-cause">Fallas de control interno<br><span style="font-size:10px;font-weight:400">Ausencia de controles anti-fraude</span></div>
+      </div>
+      <div class="tree-row" style="margin-top:6px">
+        <div class="tbox t-cause">Auditoría externa débil<br><span style="font-size:10px;font-weight:400">Falta de escepticismo profesional</span></div>
+        <div class="tbox t-cause">Opacidad offshore<br><span style="font-size:10px;font-weight:400">Sociedades en paraísos fiscales</span></div>
+        <div class="tbox t-cause">Ausencia de ética organizacional<br><span style="font-size:10px;font-weight:400">Cultura que normalizó el soborno</span></div>
+      </div>
+      <div class="tree-row" style="margin-top:6px">
+        <div class="tbox t-cause">Deficiencia del revisor fiscal<br><span style="font-size:10px;font-weight:400">Incumplimiento de NIA 240</span></div>
+        <div class="tbox t-cause">Gobierno corporativo fallido<br><span style="font-size:10px;font-weight:400">Junta sin independencia real</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Fase 3 — Recomendaciones anti-fraude</div>
+    <div class="ctitle"><i class="ti ti-checklist" aria-hidden="true"></i>10 recomendaciones desde la ética del Contador Público</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">
+      <div class="rec-item"><div class="rec-num">1</div><div class="rec-text"><span class="role-badge rb-au">Auditor</span><strong>Fortalecer el control interno:</strong> Evaluar sistemas con segregación de funciones, niveles de autorización y supervisión constante para reducir oportunidades de fraude.</div></div>
+      <div class="rec-item"><div class="rec-num">2</div><div class="rec-text"><span class="role-badge rb-au">Auditor</span><strong>Aplicar principios éticos:</strong> Integridad, objetividad, independencia, confidencialidad y competencia profesional en cada actuación.</div></div>
+      <div class="rec-item"><div class="rec-num">3</div><div class="rec-text"><span class="role-badge rb-au">Auditor</span><strong>Mantener independencia:</strong> Garantizar que la empresa cumpla la normativa sin subordinar el criterio profesional a intereses del cliente.</div></div>
+      <div class="rec-item"><div class="rec-num">4</div><div class="rec-text"><span class="role-badge rb-au">Auditor</span><strong>Auditorías sorpresivas:</strong> Las auditorías sin previo aviso generan efecto disuasivo y permiten detectar irregularidades a tiempo.</div></div>
+      <div class="rec-item"><div class="rec-num">5</div><div class="rec-text"><span class="role-badge rb-rf">Rev. Fiscal</span><strong>Supervisar el control interno:</strong> Verificar que los sistemas funcionen adecuadamente y detectar fallas que puedan facilitar el fraude.</div></div>
+      <div class="rec-item"><div class="rec-num">6</div><div class="rec-text"><span class="role-badge rb-rf">Rev. Fiscal</span><strong>Informar oportunamente irregularidades:</strong> Comunicar hallazgos a la gerencia o entes de control para tomar acciones correctivas a tiempo.</div></div>
+      <div class="rec-item"><div class="rec-num">7</div><div class="rec-text"><span class="role-badge rb-af">As. Financiero</span><strong>Canal de denuncias anónimo:</strong> Crear un canal (whistleblowing) gestionado por un tercero independiente con garantías de confidencialidad y no represalia.</div></div>
+      <div class="rec-item"><div class="rec-num">8</div><div class="rec-text"><span class="role-badge rb-af">As. Financiero</span><strong>Límites de autorización por monto:</strong> Ningún funcionario debe tener autorización unilateral sobre transacciones significativas para evitar fraude.</div></div>
+      <div class="rec-item"><div class="rec-num">9</div><div class="rec-text"><span class="role-badge rb-af">As. Financiero</span><strong>Auditorías forenses periódicas:</strong> Contratar auditorías forenses con énfasis en análisis de datos y trazabilidad de transacciones inusuales.</div></div>
+      <div class="rec-item"><div class="rec-num">10</div><div class="rec-text"><span class="role-badge rb-af">As. Financiero</span><strong>Capacitación en SARLAFT:</strong> Formación continua en prevención de lavado de activos y normas anticorrupción para todo el personal.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Fase 4 — Gobierno corporativo y sostenibilidad</div>
+    <div class="ctitle"><i class="ti ti-scale" aria-hidden="true"></i>Elementos positivos y negativos del gobierno corporativo</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+      <div>
+        <div style="font-size:12px;font-weight:500;color:#3B6D11;margin-bottom:0.4rem">✅ Elementos positivos</div>
+        <div class="pill-row" style="flex-direction:column;gap:5px">
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Juntas directivas con mayoría de directores independientes que ejercen vigilancia real sobre la administración.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Programas de compliance genuinos con recursos, autonomía y capacidad de sancionar.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Canales de denuncia (whistleblowing) accesibles, anónimos y con protección efectiva.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Transparencia en información financiera y no financiera, incluyendo divulgación de riesgos reales.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Auditoría externa rotativa e independiente, con prohibición de conflictos de interés.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Cultura de integridad desde la alta dirección: el tono desde la cima define la ética real.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Separación entre propiedad y gestión, especialmente en empresas familiares.</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Rendición de cuentas (accountability) clara con consecuencias reales por incumplimientos.</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:500;color:#A32D2D;margin-bottom:0.4rem">❌ Elementos negativos</div>
+        <div class="pill-row" style="flex-direction:column;gap:5px">
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Concentración del poder en una familia o grupo sin mecanismos independientes de control.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Compliance decorativo: políticas escritas que no se implementan ni verifican en la práctica.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Complicidad o pasividad de la junta directiva frente a conductas ilegales de la administración.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Subordinación de la ética al resultado financiero: cultura que tolera cualquier medio si genera rentabilidad.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Opacidad informativa y uso de estructuras offshore para ocultar flujos financieros.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Captura de auditores externos por la lógica comercial del cliente, comprometiendo su independencia.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Ausencia de protección real a denunciantes, generando un clima de silencio cómplice.</div>
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.4">Falta de diversidad en la alta dirección que reduce perspectiva crítica y facilita el pensamiento grupal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RECOMENDACIONES ===== -->
+<div class="tc" id="tab-recomendaciones">
+  <div class="card">
+    <div class="badge">Recomendación colaborativa 1</div>
+    <div class="ctitle"><i class="ti ti-book-2" aria-hidden="true"></i>Importancia de mantenerse actualizado en la normatividad contable</div>
+    <div class="cbody">
+      <p>El entorno normativo contable es dinámico. Las Normas Internacionales de Información Financiera (NIIF), las Normas Internacionales de Auditoría (NIA) y la normatividad tributaria colombiana evolucionan permanentemente, exigiendo que el Contador Público mantenga un proceso continuo de formación y actualización.</p>
+      <p>El caso Odebrecht y los casos de contadores sancionados por la Junta Central de Contadores demuestran que ejercer la profesión con normas desactualizadas expone al profesional a errores técnicos, sanciones disciplinarias y pérdida de credibilidad. La Junta Central de Contadores y el Consejo Técnico de la Contaduría Pública (CTCP) establecen mecanismos de educación continuada precisamente para mitigar este riesgo.</p>
+      <p>El análisis del Código de Ética IFAC y la Ley 43 de 1990 evidenció que la integridad, la objetividad, la responsabilidad profesional y la confidencialidad son pilares fundamentales para garantizar la transparencia y confiabilidad de la información financiera. Estos principios solo pueden aplicarse correctamente cuando el profesional conoce y domina la normatividad vigente.</p>
+      <p>Un contador actualizado no solo evita errores: agrega valor estratégico a su organización, identifica oportunidades de optimización fiscal dentro del marco legal y fortalece la confianza de los usuarios de la información financiera. La actualización normativa es, por tanto, una responsabilidad ética y una ventaja competitiva. El contador público tiene una gran responsabilidad frente a la sociedad, y debe actuar siempre con ética, independencia, objetividad y compromiso con la verdad, cumpliendo con las normas y principios que regulan su ejercicio profesional.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Recomendación colaborativa 2 — mín. 250 palabras</div>
+    <div class="ctitle"><i class="ti ti-cpu" aria-hidden="true"></i>Retos del Contador Público ante las nuevas tendencias tecnológicas</div>
+    <div class="cbody">
+      <p>La transformación digital está redefiniendo el rol del Contador Público a una velocidad sin precedentes. Herramientas como la inteligencia artificial, el big data, la blockchain y los sistemas ERP en la nube están automatizando tareas que antes eran exclusivas del profesional contable: conciliaciones, análisis de transacciones, generación de reportes e incluso detección de anomalías. Este escenario plantea un reto existencial: el contador que no incorpore competencias digitales en su perfil profesional corre el riesgo de ser desplazado.</p>
+      <p>El caso Odebrecht ilustra, paradójicamente, cómo la tecnología fue utilizada para sofisticar el fraude: sistemas encriptados de comunicación, registros paralelos digitales y estructuras offshore gestionadas tecnológicamente permitieron que el esquema de corrupción operara durante más de una década. Esto demuestra que el contador del futuro debe entender las herramientas tecnológicas no solo para utilizarlas, sino para detectar cuándo son instrumentos de opacidad y manipulación.</p>
+      <p>La blockchain representa un desafío particular. Al permitir registros inmutables y descentralizados, cambia radicalmente los procesos de auditoría y verificación de transacciones. El contador deberá entender esta tecnología para validar la integridad de los registros en entornos distribuidos.</p>
+      <p>La ciberseguridad y la privacidad de la información se convierten en competencias indispensables. El manejo de datos financieros sensibles en entornos digitales exige que el contador entienda los riesgos asociados y colabore con áreas de tecnología para proteger la información de la organización, evitando que herramientas como las utilizadas en el DSO de Odebrecht puedan replicarse.</p>
+      <p>En definitiva, el contador público del siglo XXI debe ser un profesional híbrido: sólido en principios contables y éticos, pero también competente en herramientas digitales. La actualización en SARLAFT, análisis de datos, auditoría forense digital y normatividad tecnológica no son opcionales; son el nuevo estándar del ejercicio profesional responsable que el mercado y la sociedad demandan.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const mainMap={intro:0,natalia:1,lizeth:2,fanny:3,jeyson:4,caso:5,recomendaciones:6};
+function showMain(id){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('.ntab')[mainMap[id]].classList.add('active');
+}
+</script>
+
+</body>
+</html>
